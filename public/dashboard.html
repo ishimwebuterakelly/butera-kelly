@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <meta name="description" content="QR Attend — Smart Attendance with QR & Face Recognition">
+    <title>QR Attend | Instructor Dashboard</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%2338bdf8'/><text x='50' y='68' text-anchor='middle' font-size='48' font-weight='900' fill='%23071321'>QR</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- QR Code & Scanner libraries (Local with CDN fallback) -->
+    <script src="vendor/qrcode.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';"></script>
+    <script src="vendor/html5-qrcode.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';"></script>
+
+    <!-- Face API for real-time Face Recognition attendance (Local with CDN fallback) -->
+    <script src="vendor/face-api.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js';"></script>
+
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<main id="main-content" class="page-shell">
+
+    <!-- Top nav bar -->
+    <nav class="top-bar" aria-label="Primary Navigation">
+        <div class="top-bar-left">
+            <div class="brand-mark" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="8" height="8" rx="1"/><rect x="14" y="2" width="8" height="8" rx="1"/><rect x="2" y="14" width="8" height="8" rx="1"/><circle cx="18" cy="18" r="3"/>
+                </svg>
+            </div>
+            <div>
+                <div class="title-with-badge">
+                    <h1 class="top-bar-title">QR <span>Attend</span></h1>
+                    <span class="role-badge role-badge--teacher">INSTRUCTOR</span>
+                </div>
+                <p class="top-bar-sub" id="userGreeting">Classroom Workspace</p>
+            </div>
+        </div>
+        <div class="top-bar-right">
+            <a id="adminConsoleLink" href="/admin.html" class="button button-outline button-compact hidden" title="Switch to Admin Console">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Admin Console
+            </a>
+            <button id="themeToggle" class="icon-button" type="button" aria-label="Toggle theme" title="Toggle theme (Alt+T)">
+                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="user-menu">
+                <button id="userMenuBtn" class="icon-button" type="button" aria-label="User menu" title="Account menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </button>
+                <div id="userDropdown" class="dropdown hidden">
+                    <div class="dropdown-header">
+                        <strong id="dropdownName">Instructor</strong>
+                        <small id="dropdownEmail">instructor@school.edu</small>
+                    </div>
+                    <hr class="dropdown-divider">
+                    <button id="logoutBtn" class="dropdown-item" type="button">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="quick-nav" aria-label="Dashboard sections">
+        <a href="#scanner-section">Overview &amp; Scanner</a>
+        <a href="#student-tools">Student tools</a>
+        <a href="#attendance-section">Attendance</a>
+        <a href="#directory-section">Student directory</a>
+    </nav>
+
+    <!-- Hero with Dual Scanner (QR + Face Recognition) -->
+    <header class="hero" id="scanner-section">
+        <div class="hero-copy">
+            <p class="eyebrow">DUAL ATTENDANCE ENGINE</p>
+            <h2 class="hero-title">Scan QR. Or Just <span>Look.</span></h2>
+            <p class="subtitle">Take attendance seamlessly using either <strong>Student QR Badges</strong> or <strong>Real-Time Face Recognition</strong> with biometrics matching.</p>
+
+            <div class="mode-selector" role="group" aria-label="Camera Attendance Mode">
+                <button id="modeQrBtn" class="mode-btn mode-btn--active" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="1"/><rect x="14" y="2" width="8" height="8" rx="1"/><rect x="2" y="14" width="8" height="8" rx="1"/><circle cx="18" cy="18" r="3"/></svg>
+                    QR Scanner Mode
+                </button>
+                <button id="modeFaceBtn" class="mode-btn" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg>
+                    Face Recognition Mode
+                </button>
+            </div>
+        </div>
+
+        <section class="camera-box" aria-label="Attendance Camera Scanner">
+            <div class="camera-stage-wrapper">
+                <div id="reader"></div>
+                <video id="faceVideo" autoplay playsinline muted class="hidden"></video>
+                <canvas id="faceOverlay" class="hidden"></canvas>
+            </div>
+
+            <p id="cameraStatus" role="status" aria-live="polite">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Camera is not running.
+            </p>
+
+            <div class="camera-buttons">
+                <button id="startCameraBtn" class="button button-success" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                    Start Camera
+                </button>
+                <button id="stopCameraBtn" class="button button-danger" type="button" disabled>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+                    Stop Camera
+                </button>
+            </div>
+        </section>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats-grid" aria-label="Class Statistics">
+        <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <div><p>My Students</p><strong id="studentTotal">0</strong></div>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon stat-icon--green" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div><p>Present Today</p><strong id="presentTotal">0</strong></div>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon stat-icon--purple" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <div><p>Total Check-ins</p><strong id="checkinTotal">0</strong></div>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon stat-icon--amber" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+            <div><p>Attendance Rate</p><strong id="attendanceRate">0%</strong></div>
+        </article>
+    </section>
+
+    <!-- Workflow panels -->
+    <section class="main-grid" id="student-tools" aria-label="Workflow">
+
+        <!-- Step 1: Register Student with Face Biometric Enrollment -->
+        <article class="panel animate-in">
+            <div class="panel-heading">
+                <span class="step-number">01</span>
+                <div>
+                    <h2>Register Student</h2>
+                    <p>Enter details &amp; enroll Face Biometrics or QR.</p>
+                </div>
+            </div>
+
+            <form id="studentForm" novalidate>
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName" placeholder="e.g. Alice Wonder" maxlength="100" autocomplete="off" required>
+
+                <label for="studentRoll">Roll Number</label>
+                <input type="text" id="studentRoll" placeholder="e.g. CS2026-001" maxlength="40" required>
+
+                <label for="studentDept">Department <span class="optional">(optional)</span></label>
+                <input type="text" id="studentDept" placeholder="e.g. Computer Science" maxlength="100">
+
+                <!-- Face Enrollment Box -->
+                <div class="face-enroll-section">
+                    <label>Face Biometric Enrollment</label>
+                    <div class="face-enroll-controls">
+                        <button id="captureFaceBtn" class="button button-outline button-compact" type="button" title="Capture student face using webcam">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            Capture Face
+                        </button>
+                        <button id="uploadFaceBtn" class="button button-outline button-compact" type="button" title="Upload student photo file">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            Upload Photo
+                        </button>
+                        <input type="file" id="faceFileInput" accept="image/*" hidden>
+                    </div>
+
+                    <!-- Enrolled face preview -->
+                    <div id="enrolledFacePreview" class="enrolled-face-preview hidden">
+                        <img id="enrolledFaceImg" class="enrolled-face-thumb" alt="Enrolled Face">
+                        <div class="enrolled-face-info">
+                            <span class="badge-face badge-face--active">✓ Biometric Ready</span>
+                            <small id="enrolledFaceDetail">128-D vector extracted</small>
+                        </div>
+                        <button id="clearFaceBtn" class="button button-ghost button-compact" type="button" title="Remove biometric">✕</button>
+                    </div>
+                </div>
+
+                <button class="button button-primary" type="submit">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Register Student
+                </button>
+            </form>
+
+            <p class="small-note">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:3px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Unique roll numbers are required per student.
+            </p>
+        </article>
+
+        <!-- Step 2: Generated QR Code -->
+        <article class="panel animate-in">
+            <div class="panel-heading">
+                <span class="step-number">02</span>
+                <div><h2>Generated QR Code</h2><p>View and download the student's QR badge.</p></div>
+            </div>
+            <div id="qrEmpty" class="empty-state">
+                <div class="empty-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="1"/><rect x="14" y="2" width="8" height="8" rx="1"/><rect x="2" y="14" width="8" height="8" rx="1"/><circle cx="18" cy="18" r="3"/></svg></div>
+                <p>No QR code generated yet</p>
+                <span>Register a student to generate their badge.</span>
+            </div>
+            <div id="qrResult" class="qr-result hidden">
+                <div id="qrcode"></div>
+                <div id="userInfo" class="user-info"></div>
+                <button id="downloadQrBtn" class="button button-secondary" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download QR Badge
+                </button>
+            </div>
+        </article>
+
+        <!-- Step 3: Scan QR Image File -->
+        <article class="panel animate-in">
+            <div class="panel-heading">
+                <span class="step-number">03</span>
+                <div><h2>Scan QR Image</h2><p>Upload or drag a saved QR badge to record attendance.</p></div>
+            </div>
+            <div id="dropZone" class="upload-box">
+                <div class="upload-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+                <strong>Upload Student QR</strong>
+                <p>Drag &amp; drop or choose a PNG / JPG image.</p>
+                <input type="file" id="qr-input-file" accept="image/*" hidden>
+                <button id="upload-file-btn" class="button button-success" type="button">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    Choose QR Image
+                </button>
+                <p id="selectedFile" class="file-label">No file selected</p>
+            </div>
+        </article>
+    </section>
+
+    <!-- Attendance Table -->
+    <section class="panel attendance-panel" id="attendance-section" aria-label="Today's Attendance">
+        <div class="attendance-heading">
+            <div>
+                <p class="eyebrow">LIVE RECORDS</p>
+                <h2>Today's Attendance Table</h2>
+                <p class="subtitle-small">Real-time records for today showing verification method (QR vs Face).</p>
+            </div>
+            <div class="table-actions">
+                <input type="search" id="searchInput" class="search-input" placeholder="Search name or roll…" aria-label="Search">
+                <a id="exportCsvBtn" class="button button-secondary button-compact" title="Export CSV">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Export CSV
+                </a>
+                <button id="printBtn" class="button button-outline button-compact" type="button" title="Print">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    Print
+                </button>
+                <button id="clearBtn" class="button button-danger button-compact" type="button">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    Clear Today
+                </button>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceBody"></tbody>
+            </table>
+        </div>
+        <p id="tableEmpty" class="table-empty">No attendance records for today yet.</p>
+    </section>
+
+    <!-- Registered students directory -->
+    <section class="panel attendance-panel" id="directory-section" aria-label="Student Directory">
+        <div class="attendance-heading">
+            <div>
+                <p class="eyebrow">CLASS DIRECTORY</p>
+                <h2>My Registered Students</h2>
+                <p class="subtitle-small">All enrolled students with Biometric Face &amp; QR status.</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Department</th>
+                        <th>Face Biometric</th>
+                        <th>Today's Status</th>
+                        <th>Check-ins</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="registeredStudentsBody"></tbody>
+            </table>
+        </div>
+        <p id="registeredEmpty" class="table-empty">No students registered in this class yet.</p>
+    </section>
+
+    <!-- Invisible offscreen container for image QR decoding (without display:none so canvas context works) -->
+    <div id="fileReader" aria-hidden="true"></div>
+
+    <footer>
+        <p><strong>QR Attend</strong> <span class="footer-dot">•</span> Smart Dual Attendance Management</p>
+        <p class="footer-year">© <span id="footerYear"></span> — Built with care.</p>
+    </footer>
+</main>
+
+<!-- Face Snapshot Capture Modal -->
+<div id="faceCaptureModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="captureModalTitle">
+    <div class="modal-box modal-box--wide">
+        <h3 id="captureModalTitle">📸 Enroll Student Face Biometric</h3>
+        <p id="captureModalSubtitle">Position the student's face clearly in the camera frame.</p>
+
+        <div class="face-capture-stage">
+            <video id="enrollVideo" autoplay playsinline muted></video>
+            <canvas id="enrollCanvas" class="hidden"></canvas>
+            <p id="enrollStatus" class="enroll-status">Starting camera...</p>
+        </div>
+
+        <div class="modal-actions">
+            <button id="cancelCaptureBtn" class="button button-ghost" type="button">Cancel</button>
+            <button id="snapFaceBtn" class="button button-success" type="button">Capture &amp; Analyze</button>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm modal -->
+<div id="confirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box">
+        <h3 id="confirmTitle">Confirm Action</h3>
+        <p id="confirmMessage">Are you sure?</p>
+        <div class="modal-actions">
+            <button id="confirmCancel" class="button button-ghost" type="button">Cancel</button>
+            <button id="confirmOk" class="button button-danger" type="button">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastIcon" class="toast-icon" aria-hidden="true"></span>
+    <span id="toastMessage"></span>
+</div>
+
+</body>
+</html>

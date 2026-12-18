@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <meta name="description" content="QR Attend — Smart attendance with QR and Face Recognition">
+    <title>QR Attend | Sign In</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%2338bdf8'/><text x='50' y='68' text-anchor='middle' font-size='48' font-weight='900' fill='%23071321'>QR</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-container">
+
+    <!-- Left branding panel -->
+    <div class="auth-branding">
+        <div class="auth-branding-inner">
+            <div class="brand-mark" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="8" height="8" rx="1"/><rect x="14" y="2" width="8" height="8" rx="1"/><rect x="2" y="14" width="8" height="8" rx="1"/><circle cx="18" cy="18" r="3"/>
+                </svg>
+            </div>
+            <h1>QR <span>Attend</span></h1>
+            <p class="auth-tagline">Dual QR &amp; Face Recognition Attendance System</p>
+
+            <div class="auth-features">
+                <div class="auth-feature">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span><strong>👤 Face Biometric Attendance:</strong> Real-time student face recognition scan</span>
+                </div>
+                <div class="auth-feature">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span><strong>▦ Instant QR Scanner:</strong> Generate &amp; scan encrypted student QR badges</span>
+                </div>
+                <div class="auth-feature">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span><strong>🛡️ Admin vs Instructor Dashboards:</strong> Full role separation with school-wide oversight</span>
+                </div>
+                <div class="auth-feature">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span><strong>📊 Reports &amp; Exports:</strong> CSV exports, print logs &amp; live attendance rates</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right auth forms -->
+    <div class="auth-forms">
+
+        <!-- LOGIN FORM -->
+        <div id="loginView" class="auth-card">
+            <h2>Welcome back</h2>
+            <p class="auth-subtitle">Sign in to access your attendance workspace.</p>
+
+            <form id="loginForm" novalidate>
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required>
+
+                <label for="loginPassword">Password</label>
+                <div class="password-field">
+                    <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" minlength="6" required>
+                    <button type="button" class="password-toggle" data-target="loginPassword" aria-label="Show password">
+                        <svg class="eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="3" r="3"/></svg>
+                        <svg class="eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                    </button>
+                </div>
+
+                <button class="button button-primary" type="submit" id="loginBtn">
+                    <span class="btn-text">Sign In</span>
+                    <span class="btn-loading hidden">Signing in...</span>
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="#" id="showRegister">Create one</a>
+            </p>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div id="registerView" class="auth-card hidden">
+            <h2>Create account</h2>
+            <p class="auth-subtitle">Register a new instructor or administrator account.</p>
+
+            <form id="registerForm" novalidate>
+                <input type="hidden" id="regRole" value="teacher">
+                <div class="registration-note"><strong>Instructor account</strong><span>Administrator access is managed separately by the system owner.</span></div>
+
+                <label for="regName">Full Name</label>
+                <input type="text" id="regName" placeholder="e.g. Dr. Sarah Jenkins" autocomplete="name" maxlength="100" required>
+
+                <label for="regEmail">Email Address</label>
+                <input type="email" id="regEmail" placeholder="you@university.edu" autocomplete="email" required>
+
+                <label for="regInstitution">Institution / School <span class="optional">(optional)</span></label>
+                <input type="text" id="regInstitution" placeholder="e.g. Stanford University" maxlength="150">
+
+                <label for="regPassword">Password</label>
+                <div class="password-field">
+                    <input type="password" id="regPassword" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required>
+                    <button type="button" class="password-toggle" data-target="regPassword" aria-label="Show password">
+                        <svg class="eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="3" r="3"/></svg>
+                        <svg class="eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                    </button>
+                </div>
+
+                <label for="regConfirm">Confirm Password</label>
+                <div class="password-field">
+                    <input type="password" id="regConfirm" placeholder="Re-enter password" autocomplete="new-password" minlength="6" required>
+                </div>
+
+                <button class="button button-primary" type="submit" id="registerBtn">
+                    <span class="btn-text">Create Account</span>
+                    <span class="btn-loading hidden">Creating...</span>
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="#" id="showLogin">Sign in</a>
+            </p>
+        </div>
+
+        <p id="authError" class="auth-error hidden" role="alert"></p>
+
+    </div>
+</div>
+
+<script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <meta name="description" content="QR Attend — Administrator Master Console">
+    <title>QR Attend | Admin Console</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%23e43d52'/><text x='50' y='68' text-anchor='middle' font-size='48' font-weight='900' fill='%23ffffff'>AD</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+
+<a href="#admin-main" class="skip-link">Skip to main content</a>
+
+<main id="admin-main" class="page-shell">
+
+    <!-- Top Admin Nav Bar -->
+    <nav class="top-bar" aria-label="Admin Navigation">
+        <div class="top-bar-left">
+            <div class="brand-mark brand-mark--admin" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+            </div>
+            <div>
+                <div class="title-with-badge">
+                    <h1 class="top-bar-title">QR <span>Attend</span></h1>
+                    <span class="role-badge role-badge--admin">ADMIN CONSOLE</span>
+                </div>
+                <p class="top-bar-sub" id="adminGreeting">System Overview &amp; Governance</p>
+            </div>
+        </div>
+        <div class="top-bar-right">
+            <a href="/dashboard.html" class="button button-outline button-compact" title="Switch to Teacher Classroom View">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Instructor Mode
+            </a>
+            <button id="themeToggle" class="icon-button" type="button" aria-label="Toggle theme" title="Toggle theme (Alt+T)">
+                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="user-menu">
+                <button id="userMenuBtn" class="icon-button" type="button" aria-label="Admin menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+                <div id="userDropdown" class="dropdown hidden">
+                    <div class="dropdown-header">
+                        <strong id="dropdownName">Admin User</strong>
+                        <small id="dropdownEmail">admin@qrattend.com</small>
+                    </div>
+                    <hr class="dropdown-divider">
+                    <button id="logoutBtn" class="dropdown-item" type="button">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="quick-nav" aria-label="Admin sections">
+        <a href="#admin-overview">Overview</a>
+        <a href="#accounts-section">Accounts</a>
+        <a href="#global-students-section">Students</a>
+        <a href="#master-attendance-section">Attendance log</a>
+    </nav>
+
+    <!-- Admin Banner -->
+    <header class="admin-hero" id="admin-overview">
+        <div class="admin-hero-content">
+            <span class="eyebrow">ENTERPRISE ATTENDANCE ADMINISTRATION</span>
+            <h2>System-Wide Governance &amp; Biometrics</h2>
+            <p class="subtitle">Monitor instructors, manage global student rosters, oversee Face &amp; QR attendance records, and enforce system security.</p>
+        </div>
+        <div class="admin-hero-actions">
+            <button id="refreshStatsBtn" class="button button-outline" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Refresh Data
+            </button>
+        </div>
+    </header>
+
+    <!-- System Metrics Grid -->
+    <section class="stats-grid" aria-label="System Metrics">
+        <article class="stat-card">
+            <span class="stat-icon stat-icon--purple" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <div>
+                <p>Total Instructors</p>
+                <strong id="metricInstructors">0</strong>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <div>
+                <p>Total Students (Global)</p>
+                <strong id="metricStudents">0</strong>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-icon stat-icon--green" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg>
+            </span>
+            <div>
+                <p>Face Biometrics Enrolled</p>
+                <strong id="metricFaces">0</strong>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-icon stat-icon--amber" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+            </span>
+            <div>
+                <p>Present Today (Global)</p>
+                <strong id="metricPresentToday">0</strong>
+            </div>
+        </article>
+    </section>
+
+    <!-- Admin Section 1: Instructor & User Accounts Management -->
+    <section class="panel attendance-panel" id="accounts-section" aria-label="User Accounts Management">
+        <div class="attendance-heading">
+            <div>
+                <p class="eyebrow">IDENTITY &amp; ROLES</p>
+                <h2>Instructor &amp; User Accounts</h2>
+                <p class="subtitle-small">All registered teachers and administrators in the system.</p>
+            </div>
+            <div class="table-actions">
+                <input type="search" id="userSearchInput" class="search-input" placeholder="Search instructor or email…" aria-label="Search users">
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Institution</th>
+                        <th>Role</th>
+                        <th>Students</th>
+                        <th>Check-ins</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+            </table>
+        </div>
+        <p id="usersEmpty" class="table-empty hidden">No matching user accounts found.</p>
+    </section>
+
+    <!-- Admin Section 2: Global Student Directory with Face Biometric Status -->
+    <section class="panel attendance-panel" id="global-students-section" aria-label="Global Student Directory">
+        <div class="attendance-heading">
+            <div>
+                <p class="eyebrow">GLOBAL ROSTER</p>
+                <h2>Master Student Directory</h2>
+                <p class="subtitle-small">All students registered across all instructors with Face Biometrics status.</p>
+            </div>
+            <div class="table-actions">
+                <input type="search" id="studentSearchInput" class="search-input" placeholder="Search student, roll, or teacher…" aria-label="Search students">
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Department</th>
+                        <th>Assigned Instructor</th>
+                        <th>Biometric Face</th>
+                        <th>Enrolled Date</th>
+                    </tr>
+                </thead>
+                <tbody id="globalStudentsBody"></tbody>
+            </table>
+        </div>
+        <p id="globalStudentsEmpty" class="table-empty hidden">No students found.</p>
+    </section>
+
+    <!-- Admin Section 3: Master Attendance Log (QR + Face) -->
+    <section class="panel attendance-panel" id="master-attendance-section" aria-label="Master Attendance Log">
+        <div class="attendance-heading">
+            <div>
+                <p class="eyebrow">LIVE AUDIT TRAIL</p>
+                <h2>Master Attendance Log</h2>
+                <p class="subtitle-small">Real-time attendance logs across all classes today.</p>
+            </div>
+            <div class="table-actions">
+                <input type="search" id="attendanceSearchInput" class="search-input" placeholder="Search record…" aria-label="Search records">
+                <button id="exportMasterCsvBtn" class="button button-secondary button-compact" type="button" title="Download institution-wide attendance as CSV">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Export Master CSV
+                </button>
+                <button id="clearAllTodayBtn" class="button button-danger button-compact" type="button" title="Clear system-wide attendance for today">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    Clear All Today
+                </button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Department</th>
+                        <th>Instructor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Verification Method</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="masterAttendanceBody"></tbody>
+            </table>
+        </div>
+        <p id="masterAttendanceEmpty" class="table-empty">No attendance records registered today yet.</p>
+    </section>
+
+    <footer>
+        <p><strong>QR Attend Admin Console</strong> <span class="footer-dot">•</span> Enterprise Student Attendance Management</p>
+        <p class="footer-year">© <span id="footerYear"></span> — System Administrator Access.</p>
+    </footer>
+</main>
+
+<!-- Confirm Modal -->
+<div id="confirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box">
+        <h3 id="confirmTitle">Confirm Action</h3>
+        <p id="confirmMessage">Are you sure?</p>
+        <div class="modal-actions">
+            <button id="confirmCancel" class="button button-ghost" type="button">Cancel</button>
+            <button id="confirmOk" class="button button-danger" type="button">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastIcon" class="toast-icon" aria-hidden="true"></span>
+    <span id="toastMessage"></span>
+</div>
+
+</body>
+</html>
